@@ -30,3 +30,14 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - run: echo "This is a deploy step"
+
+  artifact:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo “hello” > hello.txt	
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello
+          path: hello.txt
+          retention-days: 5	  
